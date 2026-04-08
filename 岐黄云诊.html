@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>岐黄云诊 | 校园与社区中医康养O2O一体化服务平台</title>
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fefef7;
+            color: #1e2a2e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 模拟 Inter 字体，回退方案 */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 颜色变量 */
+        :root {
+            --primary: #2b7a4b;
+            --primary-dark: #1f5e3a;
+            --primary-light: #e9f5ef;
+            --accent: #e6b422;
+            --gray-bg: #f9faf8;
+            --text-dark: #1e2f2c;
+            --text-muted: #4a5b56;
+            --border-light: #e2e8e4;
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 通用 */
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .section-title h2 {
+            background: linear-gradient(135deg, var(--primary) 0%, #3f9e6b 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0.5rem auto 0;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary-light);
+        }
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+            border: 1px solid var(--border-light);
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        /* 导航栏 */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.96);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.3px;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #f1f9f3 0%, #ffffff 100%);
+            padding: 4rem 0 5rem;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-content h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero-tag {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .hero-stats {
+            flex: 0.8;
+            background: white;
+            border-radius: 32px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+        }
+        .stat-item {
+            margin-bottom: 1.2rem;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        /* 网格布局 */
+        .grid-2, .grid-3, .grid-4 {
+            display: grid;
+            gap: 2rem;
+        }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        @media (max-width: 900px) {
+            .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .hero-grid { flex-direction: column; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 640px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2rem; }
+        }
+        .icon-lg {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .process-step {
+            text-align: center;
+        }
+        .footer {
+            background: #1f2e2a;
+            color: #cddfd8;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+        .footer a {
+            color: #cddfd8;
+            text-decoration: none;
+        }
+        hr {
+            border-color: var(--border-light);
+        }
+        .quote-text {
+            font-style: italic;
+            border-left: 4px solid var(--primary);
+            padding-left: 1rem;
+            background: var(--gray-bg);
+            border-radius: 16px;
+        }
+        .team-member {
+            text-align: center;
+        }
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="navbar">
+        <div class="nav-container">
+            <div class="logo">岐黄云诊<span>.</span></div>
+            <div class="nav-links">
+                <a href="#home">首页</a>
+                <a href="#product">业务体系</a>
+                <a href="#innovation">创新点</a>
+                <a href="#business">商业模式</a>
+                <a href="#team">团队</a>
+                <a href="#finance">财务融资</a>
+            </div>
+            <div><i class="fas fa-globe" style="color:var(--primary);"></i> 官网 · Web端</div>
+        </div>
+    </div>
+
+    <!-- Hero 区域 -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-tag"><i class="fas fa-leaf"></i> 第十二届安徽省“挑战杯·华安证券”参赛项目</span>
+                <h1>岐黄云诊<br>校园与社区中医康养O2O一体化服务平台</h1>
+                <p style="font-size: 1.2rem; margin: 1rem 0 0.5rem; color: var(--text-muted);">线上科普引流 · LBS智能匹配 · 轻问诊初筛 · 线下医馆履约 · 私域裂变</p>
+                <p>深耕校园+社区“三公里生活圈”，为青年与中老年群体提供透明、合规、高性价比的中医康养服务。</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn"><i class="fas fa-calendar-check"></i> 体验预约（演示）</a>
+                    <a href="#" class="btn btn-outline"><i class="fas fa-chalkboard-user"></i> 商户入驻</a>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge"><i class="fas fa-check-circle"></i> 轻资产运营</span>
+                    <span class="badge"><i class="fas fa-shield-alt"></i> 双证准入+意外险</span>
+                    <span class="badge"><i class="fas fa-mobile-alt"></i> 响应式网站 / 移动端适配</span>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><div class="stat-number">1000+</div><div>初期种子用户</div></div>
+                <div class="stat-item"><div class="stat-number">10+</div><div>签约合作医馆</div></div>
+                <div class="stat-item"><div class="stat-number">78%</div><div>大学生亚健康困扰率</div></div>
+                <div class="stat-item"><div class="stat-number">5%-8%</div><div>平台超低抽佣</div></div>
+                <div><i class="fas fa-globe"></i> 官方网址：<strong>www.qihuangyunzhen.com</strong> (即将开放)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目简介与核心理念 -->
+    <div class="container" style="margin-top: 3rem;">
+        <div class="section-title">
+            <h2>政策背景 · 项目意义</h2>
+            <p>响应《“十四五”中医药发展规划》，推动中医药进校园、进社区，构建基层分级诊疗新实践</p>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <i class="fas fa-chart-line icon-lg"></i>
+                <h3>社会价值</h3>
+                <p>破解青年亚健康调理困境，提升居民健康素养；盘活基层中医馆闲置资源，缓解公立医院压力，推动“治未病”理念普及。</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-hand-holding-usd icon-lg"></i>
+                <h3>商业价值</h3>
+                <p>聚焦校园+社区蓝海市场，打造O2O垂直平台，单点打透快速复制，预期运营两周年营收突破50万元，构建区域性康养服务入口。</p>
+            </div>
+        </div>
+        <div class="quote-text" style="margin: 2rem 0; padding: 1.5rem;">
+            <i class="fas fa-quote-left" style="color: var(--primary); margin-right: 8px;"></i> 核心管理思想：轻资产运营、重服务体验、严守医疗合规。全流程“线上展示→智能匹配→预约支付→线下履约→评价裂变”闭环。
+        </div>
+    </div>
+
+    <!-- 核心业务 O2O 全流程 -->
+    <section id="product" style="background: var(--gray-bg); padding: 3rem 0; margin-top: 2rem;">
+        <div class="container">
+            <div class="section-title">
+                <h2>核心业务 · O2O全流程闭环</h2>
+                <p>从线上标准化展示到私域裂变，打造无缝体验</p>
+            </div>
+            <div class="grid-4">
+                <div class="card process-step"><i class="fas fa-store icon-lg"></i><h3>① 严选展示+智能匹配</h3><p>LBS定位，多维度筛选，AI推荐合规医馆，服务套餐标准化，价格透明。</p></div>
+                <div class="card process-step"><i class="fas fa-calendar-alt icon-lg"></i><h3>② 一键预约+线上支付</h3><p>实时号源，定金/全款支付，核销码到店验证，灵活改期退款。</p></div>
+                <div class="card process-step"><i class="fas fa-spa icon-lg"></i><h3>③ 线下履约+安全保障</h3><p>强制绑定第三方意外责任险，服务标准化抽检，健康档案同步。</p></div>
+                <div class="card process-step"><i class="fas fa-comments icon-lg"></i><h3>④ 评价反馈+私域裂变</h3><p>全维度评价，拼团/邀请有礼，校园大使裂变，用户口碑增长。</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 增值业务 + 辅助业务 -->
+    <div class="container" style="margin: 3rem auto;">
+        <div class="grid-2">
+            <div class="card">
+                <i class="fas fa-video icon-lg"></i>
+                <h3>线上轻问诊增值服务</h3>
+                <p>公益图文咨询 + 1对1加密视频问诊，执业中医师辨证开方，复诊随访健康管理，构建“线上初筛-线下诊疗”分级模式。</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-graduation-cap icon-lg"></i>
+                <h3>引流生态矩阵</h3>
+                <p>“岐黄养生局”新媒体IP科普；校园健康大使体系；线下公益义诊、养生文化节，全面渗透校园社区场景。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 产品核心功能模块（网站端） -->
+    <div class="container" style="margin: 1rem auto;">
+        <div class="section-title">
+            <h2>全角色网站功能模块</h2>
+            <p>用户端 · 医馆端 · 平台管理端 · 医师端（响应式Web平台）</p>
+        </div>
+        <div class="grid-3">
+            <div class="card"><i class="fas fa-user-circle icon-lg"></i><h3>C端用户网站</h3><p>LBS定位筛选、AI推荐、服务预约支付、图文/视频问诊、订单管理、评价晒单、积分会员体系。</p></div>
+            <div class="card"><i class="fas fa-clinic-medical icon-lg"></i><h3>B端医馆管理后台</h3><p>门店信息、套餐上架、排班号源、核销改期、用户健康档案、数据统计、评价回复。</p></div>
+            <div class="card"><i class="fas fa-chart-simple icon-lg"></i><h3>平台管理后台</h3><p>商户三级资质审核、订单监控、佣金结算、合规巡检、服务质量抽检、舆情预警。</p></div>
+        </div>
+        <div class="badge" style="margin-top: 1rem; display: inline-block;">注：原微信小程序模式已升级为官方网站+移动web应用，所有功能完全适配PC/手机端</div>
+    </div>
+
+    <!-- 产品创新点 -->
+    <section id="innovation" style="background: #fefaf0; padding: 3rem 0;">
+        <div class="container">
+            <div class="section-title">
+                <h2>四大产品创新</h2>
+                <p>差异化壁垒 · 技术驱动 · 合规护航</p>
+            </div>
+            <div class="grid-4">
+                <div class="card"><i class="fas fa-school icon-lg"></i><h3>场景创新</h3><p>垂直深耕校园+社区双场景，填补校园中医康养O2O空白。</p></div>
+                <div class="card"><i class="fas fa-arrows-spin icon-lg"></i><h3>模式创新</h3><p>“预约撮合+轻问诊”双轮驱动，线上初筛-线下履约闭环。</p></div>
+                <div class="card"><i class="fas fa-charging-station icon-lg"></i><h3>运营创新</h3><p>零入驻费+低抽佣+免费SaaS工具，赋能中小医馆数字化。</p></div>
+                <div class="card"><i class="fas fa-gavel icon-lg"></i><h3>合规创新</h3><p>双证准入+强制责任险+全流程留痕+违规清退，严守医疗红线。</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 商业模式与盈利 -->
+    <section id="business" class="container" style="margin: 3rem auto;">
+        <div class="section-title">
+            <h2>轻资产商业模式 & 多元化盈利</h2>
+            <p>平台抽佣 · 增值服务 · 广告展位 · 会员体系 · 供应链合作</p>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3><i class="fas fa-chart-line"></i> 核心收入来源</h3>
+                <ul style="margin-top: 1rem; list-style: none; padding-left: 0;">
+                    <li>✓ O2O订单抽佣（5%-8%）—— 主要现金流</li>
+                    <li>✓ 1对1视频问诊分成 (3:7)</li>
+                    <li>✓ 首页推荐/广告展位费</li>
+                    <li>✓ 会员付费（折扣/免手续费/免费问诊）</li>
+                    <li>✓ 中药/养生产品渠道服务费</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-chart-simple"></i> 营收预测（运营两周年）</h3>
+                <p>合作医馆100家，注册用户5万+，年营收预计50万元，净利润25万元，毛利率达80%。</p>
+                <div style="background:#eef2ea; border-radius: 20px; padding: 0.8rem; margin-top: 1rem;">
+                    <div>订单抽佣占比60% &nbsp; 广告增值25% &nbsp; 会员+供应链15%</div>
+                    <div class="stat-number" style="font-size:1.6rem;">年复合增长率 >70%</div>
+                </div>
+            </div>
+        </div>
+        <div class="card" style="margin-top: 1.5rem;">
+            <h3>📈 分阶段里程碑</h3>
+            <div class="grid-3" style="margin-top: 1rem;">
+                <div><strong>试点验证期(1-6月)</strong><br>10家医馆 · 1000用户 · 跑通闭环</div>
+                <div><strong>区域复制期(7-18月)</strong><br>超100家医馆 · 5万用户 · 盈亏平衡</div>
+                <div><strong>规模化发展(18月+)</strong><br>省内全覆盖 · 区域标杆 · 盈利规模化</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 市场分析与用户画像简版 -->
+    <div style="background: var(--gray-bg); padding: 2.5rem 0;">
+        <div class="container">
+            <div class="section-title">
+                <h2>核心用户画像 & SWOT亮点</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card"><i class="fas fa-user-graduate icon-lg"></i><h3>在校大学生 (种子)</h3><p>18-25岁，亚健康高发，高性价比+社交裂变，宿舍拼团首选。</p></div>
+                <div class="card"><i class="fas fa-briefcase icon-lg"></i><h3>社区青年白领 (增长)</h3><p>25-35岁，时间紧张，注重口碑，线上预约免排队，定期调理。</p></div>
+                <div class="card"><i class="fas fa-user-friends icon-lg"></i><h3>社区中老年 (潜力)</h3><p>40-70岁，慢病调理就近刚需，信任中医药，重视专业度与便利性。</p></div>
+            </div>
+            <div class="quote-text" style="margin-top: 2rem;"><i class="fas fa-chart-pie"></i> 竞品优势：垂直场景深度适配 + 低抽佣 + 全流程合规管控 + 校园社区双引擎，区别于美团/大众等综合平台。</div>
+        </div>
+    </div>
+
+    <!-- 团队与管理体系 -->
+    <section id="team" class="container" style="margin: 3rem auto;">
+        <div class="section-title">
+            <h2>核心管理团队</h2>
+            <p>跨专业大学生创业团队 + 专家顾问护航</p>
+        </div>
+        <div class="grid-3">
+            <div class="team-member card"><div class="team-avatar"><i class="fas fa-user-tie fa-3x"></i></div><h3>项目负责人/CEO</h3><p>市场营销本科，2年校园创业经验，资源整合与战略规划。</p></div>
+            <div class="team-member card"><div class="team-avatar"><i class="fas fa-laptop-code fa-3x"></i></div><h3>技术负责人</h3><p>计算机科学与技术，精通Web全栈、云架构，负责平台开发运维。</p></div>
+            <div class="team-member card"><div class="team-avatar"><i class="fas fa-chart-line fa-3x"></i></div><h3>市场运营负责人</h3><p>电子商务专业，校园新媒体运营，私域裂变与地推实战经验。</p></div>
+            <div class="team-member card"><div class="team-avatar"><i class="fas fa-handshake fa-3x"></i></div><h3>商务拓展负责人</h3><p>工商管理专业，本地商户资源，医馆入驻洽谈与战略合作。</p></div>
+            <div class="team-member card"><div class="team-avatar"><i class="fas fa-heartbeat fa-3x"></i></div><h3>医疗合规负责人</h3><p>中医学专业，师从教授，把控资质审核、合规体系与纠纷处理。</p></div>
+            <div class="team-member card"><div class="team-avatar"><i class="fas fa-calculator fa-3x"></i></div><h3>财务负责人</h3><p>会计学专业，财务预算、融资对接、税务筹划。</p></div>
+        </div>
+        <div class="card" style="margin-top: 1rem;">
+            <h3>专家顾问团队</h3>
+            <p>🏫 创新创业学院导师 | 👨‍⚕️ 三甲医院中医科主任医师 | ⚖️ 医疗法务专业律师 | 📱 互联网医疗资深运营专家</p>
+            <p>实行“核心团队民主决议 + 专业导师一票否决”双层决策机制，严守合规底线。</p>
+        </div>
+    </section>
+
+    <!-- 财务规划与融资 -->
+    <section id="finance" style="background: linear-gradient(120deg, #eef5ea, #ffffff); padding: 3rem 0;">
+        <div class="container">
+            <div class="section-title">
+                <h2>财务规划 & 种子轮融资</h2>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>💰 启动期预算 (6个月)</h3>
+                    <p>总资金需求3万元，团队自筹+大创扶持+孵化器补贴</p>
+                    <ul>
+                        <li>产品开发/服务器: 1万元</li>
+                        <li>地推物料/小礼品: 8000元</li>
+                        <li>用户拉新补贴: 8000元</li>
+                        <li>备用流动资金: 4000元</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>📊 种子轮融资方案 (6个月后)</h3>
+                    <p>融资金额10-15万元，出让10%股份</p>
+                    <p>用于产品升级(30%)、跨区域市场拓展(25%)、品牌推广(20%)、团队建设(5%)及备用金。</p>
+                    <p><strong>退出路径：</strong>业务并购、团队回购、股权转让或未来IPO上市。</p>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3>📈 效益预测（保守估算）</h3>
+                <div class="grid-3" style="text-align: center;">
+                    <div><strong>运营一周年</strong><br>注册用户2w<br>月均订单2000单<br>年营收15w<br>实现盈亏平衡</div>
+                    <div><strong>运营两周年</strong><br>注册用户5w<br>月均订单6000单<br>年营收50w<br>净利润25w</div>
+                    <div><strong>投资回报</strong><br>股权增值+年度分红<br>区域复制后估值持续提升</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 风险分析与应对展示 -->
+    <div class="container" style="margin: 3rem auto;">
+        <div class="section-title">
+            <h2>全周期风险管控</h2>
+            <p>医疗合规 · 市场 · 运营 · 资金技术 · 团队流动</p>
+        </div>
+        <div class="grid-3">
+            <div class="card"><i class="fas fa-shield-virus icon-lg"></i><h3>医疗合规</h3><p>双证三级审核+订单强制意外险+线上问诊全程留痕，平台仅做信息撮合，权责分明。</p></div>
+            <div class="card"><i class="fas fa-chart-line icon-lg"></i><h3>市场风险应对</h3><p>垂直场景差异化竞争，始终低于头部平台抽佣，拼团/会员体系培养用户习惯，先打透单点再复制。</p></div>
+            <div class="card"><i class="fas fa-users icon-lg"></i><h3>团队流动应对</h3><p>期权激励+“老带新”人才梯队+专家顾问指导，保证项目延续性。</p></div>
+        </div>
+        <div class="badge" style="background: var(--primary); color: white; margin-top: 1rem;">常态化合规巡检 + 用户投诉1小时内响应机制</div>
+    </div>
+
+    <!-- 合作资源体系 -->
+    <div style="background: var(--gray-bg); padding: 2rem 0;">
+        <div class="container">
+            <div class="section-title">
+                <h2>战略合作资源</h2>
+            </div>
+            <div class="grid-4" style="text-align: center;">
+                <div><i class="fas fa-university fa-2x"></i><br>校双创孵化器</div>
+                <div><i class="fas fa-hand-holding-heart fa-2x"></i><br>中医药行业协会</div>
+                <div><i class="fas fa-hospital-user fa-2x"></i><br>本地公立中医院/连锁医馆</div>
+                <div><i class="fas fa-file-invoice-dollar fa-2x"></i><br>第三方保险/中药代煎企业</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="grid-2" style="align-items: center;">
+                <div>
+                    <div class="logo" style="color: white;">岐黄云诊<span style="color: var(--accent);">.</span></div>
+                    <p style="margin-top: 0.5rem;">校园与社区中医康养O2O一体化平台</p>
+                    <p>© 2026 第十二届安徽省“挑战杯·华安证券”参赛作品 | 基于Web的全场景服务</p>
+                </div>
+                <div style="text-align: right;">
+                    <p><i class="fas fa-envelope"></i> qihuang@zykj.com</p>
+                    <p><i class="fas fa-globe"></i> www.qihuangyunzhen.com (内测中)</p>
+                    <p><i class="fas fa-location-dot"></i> 安徽省 · 大学城创新创业基地</p>
+                </div>
+            </div>
+            <hr style="margin: 1.5rem 0; border-color: #3e5c54;">
+            <p style="font-size: 0.8rem; text-align: center;">岐黄云诊严守医疗合规，不做诊疗首诊，仅提供信息撮合与健康咨询，推动中医药基层服务数字化。</p>
+        </div>
+    </footer>
+</body>
+</html>
